@@ -4,7 +4,7 @@
 
 Name:           %{?scl_prefix}%{pkg_name}
 Version:        1.0
-Release:        10.6%{?dist}
+Release:        10.9%{?dist}
 Summary:        Jetty toolchain artifact remote resources
 
 License:        ASL 2.0 or EPL
@@ -17,8 +17,8 @@ BuildArch:      noarch
 Source2:        http://www.apache.org/licenses/LICENSE-2.0.txt
 Source3:        http://www.eclipse.org/legal/epl-v10.html
 
-BuildRequires:  %{?scl_prefix}javapackages-tools
-BuildRequires:  %{?scl_prefix}maven-local
+BuildRequires:  %{?scl_prefix_java_common}javapackages-tools
+BuildRequires:  %{?scl_prefix_java_common}maven-local
 BuildRequires:  %{?scl_prefix}maven-remote-resources-plugin >= 1.2.1-3
 BuildRequires:  %{?scl_prefix}jetty-toolchain
 
@@ -46,9 +46,19 @@ set -e -x
 
 %files -f .mfiles
 %doc LICENSE-2.0.txt epl-v10.html
+%dir %{_mavenpomdir}/%{pkg_name}
 %dir %{_javadir}/%{pkg_name}
 
 %changelog
+* Thu Jan 15 2015 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.0-10.9
+- Add directory ownership on %%{_mavenpomdir} subdir
+
+* Tue Jan 13 2015 Michael Simacek <msimacek@redhat.com> - 1.0-10.8
+- Mass rebuild 2015-01-13
+
+* Tue Jan 06 2015 Michael Simacek <msimacek@redhat.com> - 1.0-10.7
+- Mass rebuild 2015-01-06
+
 * Mon May 26 2014 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.0-10.6
 - Mass rebuild 2014-05-26
 
